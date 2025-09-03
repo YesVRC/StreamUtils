@@ -20,8 +20,8 @@
 	<mp:PhoneIdentity PhoneProductId="9e7e347e-0492-4d1f-ad3f-f6bcadf732cc" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
 	<Properties>
-		<DisplayName>WinUI</DisplayName>
-		<PublisherDisplayName>Chris</PublisherDisplayName>
+		<DisplayName>YSNT Stream Utils</DisplayName>
+		<PublisherDisplayName>Yes</PublisherDisplayName>
 		<Logo>Assets\Store\StoreLogo.png</Logo>
 	</Properties>
 
@@ -39,13 +39,16 @@
 		  Executable="$targetnametoken$.exe"
 		  EntryPoint="$targetentrypoint$">
 			<uap:VisualElements
-			  DisplayName="WinUI"
-			  Description="WinUI"
+			  DisplayName="YSNT Stream Utils"
+			  Description="Stream Utilities that make my life easier"
 			  BackgroundColor="transparent"
 			  Square150x150Logo="Assets\Store\Square150x150Logo.png"
 			  Square44x44Logo="Assets\Store\Square44x44Logo.png">
 				<uap:DefaultTile Wide310x150Logo="Assets\Store\Wide310x150Logo.png"/>
 				<uap:SplashScreen Image="Assets\Store\SplashScreen.png"/>
+				<uap:InitialRotationPreference>
+					<uap:Rotation Preference="landscape"/>
+					<uap:Rotation Preference="portrait"/></uap:InitialRotationPreference>
 			</uap:VisualElements>
 			<Extensions>
 				<desktop4:Extension Category="windows.fileExplorerContextMenus">
@@ -79,5 +82,7 @@
 
 	<Capabilities>
 		<rescap:Capability Name="runFullTrust"/>
+		<Capability Name="internetClient"/>
+		<Capability Name="internetClientServer"/>
 	</Capabilities>
 </Package>

@@ -13,44 +13,40 @@ using System.Threading.Tasks;
 
 namespace WinUI.Services;
 
-public partial class YoutubeApiService : ObservableObject
+public partial class YoutubeApiService
 {
     public YouTubeService? YouTubeService { get; private set; }
-    
-    [ObservableProperty]
-    public partial ChannelSnippet CurrentUser { get; private set; }
-    public YoutubeApiService()
-    {
-        CurrentUser = Constants.BlankUser;
-    }
+    public UserCredential UserCredential { get; private set; }
+    public YoutubeApiService(){}
+
+    public delegate void UserLoggedIn();
+    public event UserLoggedIn OnUserLoggedIn = delegate { };
 
     public async Task Login()
     {
         try
         {
             
-            UserCredential credential = await GoogleWebAuthorizationBroker.AuthorizeAsync(
+            UserCredential = await GoogleWebAuthorizationBroker.AuthorizeAsync(
                     AppHelper.Settings.ClientSecrets ?? await SecretsFromFile(),
                     // This OAuth 2.0 access scope allows for full read/write access to the
                     // authenticated user's account.
                     new[] { YouTubeService.Scope.Youtube },
                     "user",
                     CancellationToken.None,
-                    new FileDataStore(Constants.RootDirectoryPath)
+                    new FileDataStore(Constants.RootDirectoryPath, true)
                 );
+
+            Debug.WriteLine(UserCredential.Token.AccessToken);
+            
 
             YouTubeService = new YouTubeService(new BaseClientService.Initializer()
             {
-                HttpClientInitializer = credential,
+                HttpClientInitializer = UserCredential,
                 ApplicationName = "YSNT-StreamUtils"
             });
 
-
-            ChannelSnippet? me = await GetMyChannelSnippetAsync();
-            if(me != null)
-            {
-                CurrentUser = me;
-            }
+            OnUserLoggedIn?.Invoke();
         }
         catch (Exception e)
         {
@@ -73,7 +69,7 @@ public partial class YoutubeApiService : ObservableObject
         return secrets;
     }
 
-    public async Task<ChannelSnippet?> GetMyChannelSnippetAsync()
+    public async Task<ChannelSnippet> GetMyChannelSnippetAsync()
     {
         if(YouTubeService == null)
         {
@@ -95,13 +91,17 @@ public partial class YoutubeApiService : ObservableObject
         return (await req.ExecuteAsync()).Items[0].Snippet;
     }
 
-    public async Task<List<string>> GetStreamsOnMyAccountAsync()
+    public async Task<List<LiveBroadcast>> GetStreamsOnMyAccountAsync()
     {
         if (YouTubeService == null)
         {
             return new();
         }
 
-        Live
+        var req = YouTubeService.LiveBroadcasts.List(new(["snippet", "id"]));
+        req.Mine = true;
+        var res = await req.ExecuteAsync();
+        Debug.WriteLine(res.Items[0].Snippet.Title);
+        return res.Items.ToList();
     }
 }

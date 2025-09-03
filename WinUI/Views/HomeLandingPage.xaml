@@ -7,10 +7,41 @@
       xmlns:local="using:WinUI"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       mc:Ignorable="d">
-    <dev:AllLandingPage HeaderImage="{ThemeResource HeaderCover}"
-                        HeaderOverlayImage="{ThemeResource HeaderCover}"
-                        HeaderSubtitleText="{x:Bind dev:ProcessInfoHelper.Version}"
-                        HeaderText="{x:Bind dev:ProcessInfoHelper.ProductName}"
-                        JsonNavigationService="{x:Bind local:App.Current.NavService}" />
+
+    <Grid ColumnSpacing="10" Padding="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.Resources>
+            <Style TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource LayerOnMicaBaseAltFillColorDefault}"/>
+                <Setter Property="CornerRadius" Value="16"/>
+                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                <Setter Property="VerticalAlignment" Value="Stretch"/>
+            </Style>
+        </Grid.Resources>
+
+        <Border Grid.Column="0">
+            <WebView2 Source="{x:Bind viewModel.StreamChatUrl, Mode=OneWay}"/>
+        </Border>
+        <Border Grid.Column="1">
+
+        </Border>
+        <Border Grid.Column="2">
+            <Grid Padding="10" RowSpacing="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="300"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <WebView2 Source="{x:Bind viewModel.StreamEmbedUrl, Mode=OneWay}" Grid.Row="0" x:Name="EmbedWebview"/>
+                <Border Background="Red" Grid.Row="1">
+                    <TextBlock>Test</TextBlock>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
 </Page>
 

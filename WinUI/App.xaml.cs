@@ -11,7 +11,6 @@ namespace WinUI
         public static Window MainWindow = Window.Current;
         public static IntPtr Hwnd => WinRT.Interop.WindowNative.GetWindowHandle(MainWindow);
         public IServiceProvider Services { get; }
-        public IJsonNavigationService NavService => GetService<IJsonNavigationService>();
         public IThemeService ThemeService => GetService<IThemeService>();
 
         public static T GetService<T>() where T : class
@@ -55,14 +54,16 @@ namespace WinUI
         {
             MainWindow = new MainWindow();
 
-            MainWindow.Title = MainWindow.AppWindow.Title = ProcessInfoHelper.ProductNameAndVersion;
+            MainWindow.Title = MainWindow.AppWindow.Title = "YSNT Stream Utils";
             MainWindow.AppWindow.SetIcon("Assets/AppIcon.ico");
 
             ThemeService.AutoInitialize(MainWindow);
 
+            InitializeApp();
+
             MainWindow.Activate();
 
-            InitializeApp();
+            ((MainWindow)MainWindow).NavigateTo("HomeLandingPage");
         }
 
         private async void InitializeApp()
@@ -74,7 +75,11 @@ namespace WinUI
             }
 
             await Current.Services.GetRequiredService<DatabaseService>().Init();
+
+            
         }
+
+        
     }
 
 }

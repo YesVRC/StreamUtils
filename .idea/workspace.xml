@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="6efeb3f4-3662-49f2-af09-7cf384882e29" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/WinUI/App.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/WinUI/App.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/WinUI/Assets/NavViewMenu/AppData.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/WinUI/MainWindow.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/WinUI/MainWindow.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/WinUI/MainWindow.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/WinUI/MainWindow.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/WinUI/Package.appxmanifest" beforeDir="false" afterPath="$PROJECT_DIR$/WinUI/Package.appxmanifest" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/WinUI/Services/YoutubeApiService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/WinUI/Services/YoutubeApiService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/WinUI/T4Templates/BreadcrumbPageMappings.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/WinUI/T4Templates/BreadcrumbPageMappings.tt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/WinUI/T4Templates/NavigationPageMappings.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/WinUI/T4Templates/NavigationPageMappings.tt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/WinUI/ViewModels/MainViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/WinUI/ViewModels/MainViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/WinUI/Views/HomeLandingPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/WinUI/Views/HomeLandingPage.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/WinUI/Views/HomeLandingPage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/WinUI/Views/HomeLandingPage.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/WinUI/Views/SettingsPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/WinUI/Views/SettingsPage.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/WinUI/WinUI.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/WinUI/WinUI.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/WinUI/app.manifest" beforeDir="false" afterPath="$PROJECT_DIR$/WinUI/app.manifest" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="GOROOT" url="file://C:/Program Files/Go" />
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "YesVRC"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/YesVRC/StreamUtils.git",
+    "accountId": "4c0b05a6-e979-4fb1-99ba-778a5fb93c0b"
+  }
+}]]></component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "customColor": "",
+  "associatedIndex": 3
+}]]></component>
+  <component name="ProjectId" id="323peLtNREfQRvNMyu9BopGVV3I" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.go.formatter.settings.were.checked": "true",
+    "RunOnceActivity.go.migrated.go.modules.settings": "true",
+    "RunOnceActivity.go.modules.go.list.on.any.changes.was.set": "true",
+    "git-widget-placeholder": "master",
+    "go.import.settings.migrated": "true",
+    "go.sdk.automatically.set": "true",
+    "last_opened_file_path": "C:/Users/Chris",
+    "nodejs_package_manager_path": "npm"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-gosdk-3b128438d3f6-07d2d2d66b1e-org.jetbrains.plugins.go.sharedIndexes.bundled-GO-251.26927.50" />
+        <option value="bundled-js-predefined-d6986cc7102b-09060db00ec0-JavaScript-GO-251.26927.50" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="6efeb3f4-3662-49f2-af09-7cf384882e29" name="Changes" comment="" />
+      <created>1756659205154</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1756659205154</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="VgoProject">
+    <settings-migrated>true</settings-migrated>
+  </component>
+</project>

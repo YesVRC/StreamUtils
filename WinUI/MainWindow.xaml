@@ -8,6 +8,7 @@
         xmlns:dev="using:DevWinUI"
         xmlns:local="using:WinUI"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:views="using:WinUI.Views"
         mc:Ignorable="d">
 
     <Grid>
@@ -16,36 +17,11 @@
             <RowDefinition />
         </Grid.RowDefinitions>
         <TitleBar x:Name="AppTitleBar"
-                  Title="{x:Bind dev:ProcessInfoHelper.ProductName}"
-                  IsBackButtonVisible="True"
+                  Title="YSNT Stream Utils"
+                  IsBackButtonVisible="False"
                   IsPaneToggleButtonVisible="True"
-                  Subtitle="{x:Bind dev:ProcessInfoHelper.VersionWithPrefix}">
-            <Border CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefault}"  Width="200">
-                <Button HorizontalAlignment="Stretch" Click="{x:Bind ViewModel.Login}">
-                    <StackPanel Spacing="12" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
-                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="10">
-                            <!-- Profile picture -->
-                            <PersonPicture
-                            DisplayName="{x:Bind ViewModel.YoutubeApiService.CurrentUser.Title, Mode=OneWay}"
-                            ProfilePicture="{x:Bind ViewModel.YoutubeApiService.CurrentUser.Thumbnails.Medium.Url, Mode=OneWay}"
-                            Width="35" Height="35"/>
-
-                            <StackPanel VerticalAlignment="Center">
-                                <!-- User name -->
-                                <TextBlock Text="{x:Bind ViewModel.YoutubeApiService.CurrentUser.Title, Mode=OneWay}"/>
-
-                                <!-- User email -->
-                                <TextBlock Text="{x:Bind ViewModel.YoutubeApiService.CurrentUser.CustomUrl, Mode=OneWay}" Opacity="0.6" />
-                            </StackPanel>
-                        </StackPanel>
-
-                        <!-- Manage account button -->
-                    <HyperlinkButton Content="" 
-                        Margin="12,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Right" />
-                </StackPanel>
-                </Button>
-            </Border>
-
+                  PaneToggleRequested="AppTitleBar_PaneToggleRequested"
+                  Subtitle="">
             <!--  Temporary Fix TitleBar Icon  -->
             <TitleBar.LeftHeader>
                 <ImageIcon Width="16"
@@ -67,11 +43,28 @@
         <NavigationView x:Name="NavView"
                         Grid.Row="1"
                         IsBackButtonVisible="Collapsed"
-                        IsPaneToggleButtonVisible="False">
-            <NavigationView.Header>
-                <dev:BreadcrumbNavigator x:Name="BreadCrumbNav" />
-            </NavigationView.Header>
+                        IsPaneToggleButtonVisible="False"
+                        IsSettingsVisible="True" ItemInvoked="NavView_ItemInvoked">
             <Frame x:Name="NavFrame" />
+
+            <NavigationView.MenuItems>
+                <NavigationViewItem Icon="Home" Tag="views:HomeLandingPage"/>
+            </NavigationView.MenuItems>
+            
+            <NavigationView.FooterMenuItems>
+                <NavigationViewItem x:Name="AccountNavItem" Icon="Account" SelectsOnInvoked="False" Tag="AccountSettingsPage">
+                    <NavigationViewItem.Content>
+                        <StackPanel VerticalAlignment="Center">
+                            <!-- User name -->
+                            <TextBlock Text="{x:Bind ViewModel.CurrentUser.Title, Mode=OneWay}"/>
+
+                            <!-- User email -->
+                            <TextBlock Text="{x:Bind ViewModel.CurrentUser.CustomUrl, Mode=OneWay}" Opacity="0.6" />
+                        </StackPanel>
+                    </NavigationViewItem.Content>
+
+                </NavigationViewItem>
+            </NavigationView.FooterMenuItems>
         </NavigationView>
     </Grid>
 </Window>
