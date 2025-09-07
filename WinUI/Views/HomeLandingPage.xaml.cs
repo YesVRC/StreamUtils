@@ -11,7 +11,7 @@ namespace WinUI.Views
             this.InitializeComponent();
             viewModel = App.GetService<MainViewModel>();
 
-            viewModel.StreamID = "Nl5NFlUa6tY";
+            viewModel.StreamID = "QRzKOc_6bCs";
         }
     }
 

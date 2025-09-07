@@ -37,9 +37,11 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
                 <WebView2 Source="{x:Bind viewModel.StreamEmbedUrl, Mode=OneWay}" Grid.Row="0" x:Name="EmbedWebview"/>
-                <Border Background="Red" Grid.Row="1">
-                    <TextBlock>Test</TextBlock>
-                </Border>
+                <StackPanel Background="Red" Grid.Row="1">
+                    <TextBlock Text="{x:Bind viewModel.StreamTitle}"></TextBlock>
+                    <TextBox Text="{x:Bind viewModel.StreamID, Mode=TwoWay}"></TextBox>
+                    <Button Click="{x:Bind viewModel.Login}">Login</Button>
+                </StackPanel>
             </Grid>
         </Border>
     </Grid>

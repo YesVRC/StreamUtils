@@ -50,7 +50,7 @@ public partial class YoutubeApiService
         }
         catch (Exception e)
         {
-            Debug.WriteLine(e.Message);
+            Debug.WriteLine(e.StackTrace);
         }
         
     }

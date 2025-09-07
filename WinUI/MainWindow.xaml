@@ -48,11 +48,11 @@
             <Frame x:Name="NavFrame" />
 
             <NavigationView.MenuItems>
-                <NavigationViewItem Icon="Home" Tag="views:HomeLandingPage"/>
+                <NavigationViewItem Icon="Home" Tag="HomeLandingPage" Content="Dashboard"/>
             </NavigationView.MenuItems>
             
             <NavigationView.FooterMenuItems>
-                <NavigationViewItem x:Name="AccountNavItem" Icon="Account" SelectsOnInvoked="False" Tag="AccountSettingsPage">
+                <NavigationViewItem x:Name="AccountNavItem" Icon="Account" SelectsOnInvoked="False" Tag="Settings.AccountSettingsPage">
                     <NavigationViewItem.Content>
                         <StackPanel VerticalAlignment="Center">
                             <!-- User name -->

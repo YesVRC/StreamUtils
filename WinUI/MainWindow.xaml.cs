@@ -1,11 +1,12 @@
 ﻿using Microsoft.UI.Windowing;
+using System.Diagnostics;
 
 namespace WinUI.Views
 {
     public partial class MainWindow : Window
     {
         public MainViewModel ViewModel { get; }
-        public static Frame StaticNavFrame { get; private set; }
+        public Frame navFrame { get; }
         public MainWindow()
         {
             ViewModel = App.GetService<MainViewModel>();
@@ -14,7 +15,7 @@ namespace WinUI.Views
             SetTitleBar(AppTitleBar);
             AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
             NavView.OpenPaneLength = 200;
-            StaticNavFrame = NavFrame;
+            navFrame = NavFrame;
         }
 
         private void ThemeButton_Click(object sender, RoutedEventArgs e)
@@ -29,31 +30,17 @@ namespace WinUI.Views
 
         private void NavView_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)
         {
-            if(args.InvokedItemContainer == AccountNavItem)
-            {
-                Task.Run(ViewModel.Login);
-                return;
-            }
             if(args.InvokedItemContainer.Tag == null)
             {
                 return;
             }
             if (args.IsSettingsInvoked)
             {
-                NavFrame.Navigate(typeof(SettingsPage));
+                App.Current.Navigate(typeof(SettingsPage));
                 return;
             }
-            NavFrame.Navigate(args.InvokedItemContainer.Tag as Type);
-        }
-
-        public void NavigateTo(string Location)
-        {
-            NavFrame.Navigate(Type.GetType($"WinUI.Views.${Location}") ?? typeof(HomeLandingPage), null);
-        }
-
-        public static void NavigateTo(Type Location)
-        {
-            StaticNavFrame.Navigate(Location, null);
+            Debug.WriteLine(args.InvokedItemContainer.Tag.ToString());
+            App.Current.Navigate(args.InvokedItemContainer.Tag.ToString() ?? "HomeLandingPage");
         }
     }
 

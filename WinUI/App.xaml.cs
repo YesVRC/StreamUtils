@@ -13,6 +13,7 @@ namespace WinUI
         public IServiceProvider Services { get; }
         public IThemeService ThemeService => GetService<IThemeService>();
 
+
         public static T GetService<T>() where T : class
         {
             if ((App.Current as App)!.Services.GetService(typeof(T)) is not T service)
@@ -37,7 +38,6 @@ namespace WinUI
         {
             var services = new ServiceCollection();
             services.AddSingleton<IThemeService, ThemeService>();
-            services.AddSingleton<IJsonNavigationService, JsonNavigationService>();
 
             services.AddTransient<MainViewModel>();
             services.AddSingleton<ContextMenuService>();
@@ -63,7 +63,7 @@ namespace WinUI
 
             MainWindow.Activate();
 
-            ((MainWindow)MainWindow).NavigateTo("HomeLandingPage");
+            Navigate(typeof(HomeLandingPage));
         }
 
         private async void InitializeApp()
@@ -75,11 +75,13 @@ namespace WinUI
             }
 
             await Current.Services.GetRequiredService<DatabaseService>().Init();
-
-            
         }
 
-        
+        public void Navigate(string Location, object? NavigationParams = null) => Navigate(Type.GetType(Location), NavigationParams);
+
+        public void Navigate(Type? Location, object? NavigationParams = null) => ((MainWindow) MainWindow).navFrame.Navigate(Location, NavigationParams);
+
+
     }
 
 }
